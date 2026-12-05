@@ -66,10 +66,10 @@ MIT/Apache-2.0 licensing and the published authors' behavioral credit.
 responsibility boundaries while using a closed-loop, typed observation/action
 seam:
 
-- `defense/` implements the seven runner selections: None, Static,
-  deterministic FRONT, Tamaraw, Traffic Morphing, WTF-PAD, and directed
-  Walkie-Talkie. Independent incoming/outgoing round-robin scheduling maps
-  defense events onto live endpoints.
+- `defense/` implements FRONT, Tamaraw, BuFLO, CS-BuFLO, WTF-PAD,
+  Traffic Morphing, and directed Walkie-Talkie. The runner also provides
+  None (undefended baseline) and Static (schedule replay). Independent
+  incoming/outgoing round-robin scheduling maps defense events onto live endpoints.
 - `rng.rs` and `distribution.rs` provide domain-separated deterministic
   sampling, validated morphing matrices, and token histograms without
   introducing a Neqo dependency. Reactive defenses own their runtime state
@@ -125,8 +125,11 @@ The removed profile-v1 `[flow_shaper]`/`[front_defence]` format is not
 callable. All three adaptive defense-parameter JSON envelopes require their
 strict version-two schemas. Explicit version-two configuration files remain
 available for custom research defenses.
-Static and the three parameterized defenses take a separate, content-hashed
-input:
+
+#### Runner modes requiring a separate input file
+
+The table lists only the modes that require a separate, content-hashed input.
+None, FRONT, Tamaraw, BuFLO, and CS-BuFLO do not require one.
 
 | Defense | Runner input | Parameter content |
 |---|---|---|
@@ -196,8 +199,8 @@ this fork as a submodule and supplies Docker-only live workload discovery,
 bounded PCAPNG capture, deterministic campaigns, drift detection, and
 paper-style PDF visualization. It validates prepared defence-parameter bundles
 and their sealed train evidence, but deliberately leaves fitting and parameter
-generation outside the collection environment. Its bounded acceptance campaign
-exercises all seven selections. The focused QCSD workflow validates pushes to
+generation outside the collection environment. The lab documents the scope of
+its bounded acceptance campaign. The focused QCSD workflow validates pushes to
 `main` and pull requests; canonical live acceptance runs explicitly through
 the Docker lab.
 
